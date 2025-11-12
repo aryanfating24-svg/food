@@ -1,0 +1,33 @@
+{
+  "name": "food-ordering-dsa",
+  "version": "1.0.0",
+  "description": "Food ordering app with DSA demonstrations",
+  "type": "module",
+  "scripts": {
+    "start": "node start.js",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "dev:single": "concurrently \"npm run client:bg\" \"npm run proxy\"",
+    "server": "nodemon server/index.js",
+    "client": "vite --port 3000",
+    "client:bg": "vite --port 3000 --strictPort",
+    "proxy": "nodemon server/dev-server.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prod": "npm run build && node server/index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "http-proxy-middleware": "^3.0.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.2",
+    "vite": "^7.2.2"
+  }
+}
